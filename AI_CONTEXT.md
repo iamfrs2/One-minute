@@ -16,7 +16,7 @@ Multi-vendor commerce platform in the existing `iamfrs2/One-minute` repository.
 - DELIVERY_BOY
 
 ## Current milestone
-Administrator login and a placeholder dashboard shell. Dashboard features will be defined by the product owner later.
+Super Admin-only login and a placeholder administrator dashboard. Shop Owner, Customer, and Delivery Boy login flows are not part of this first milestone. Dashboard features will be defined by the product owner later.
 
 ## Engineering rules
 - Read existing code and docs before changing files.
@@ -28,4 +28,4 @@ Administrator login and a placeholder dashboard shell. Dashboard features will b
 - Update docs and development status when decisions or features change.
 
 ## Security note
-Current authentication is an initial development implementation. Access tokens are held in Angular memory and expire after 15 minutes. Do not treat it as production-ready. Implement refresh-token rotation, secure session handling, CSRF protection, protected API middleware, and a security review before real users or sensitive data are introduced.
+The admin login endpoint rejects accounts whose role is not SUPER_ADMIN. Current authentication is an initial development implementation. Access tokens are held in Angular memory and expire after 15 minutes. Do not treat it as production-ready. Implement refresh-token rotation, secure session handling, CSRF protection, protected API middleware, and a security review before real users or sensitive data are introduced.

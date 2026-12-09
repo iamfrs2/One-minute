@@ -40,6 +40,11 @@ app.post('/api/v1/auth/login', async (req, res) => {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
+    // This admin application currently accepts Super Admin accounts only.
+    if (user.role !== 'SUPER_ADMIN') {
+      return res.status(401).json({ message: 'Invalid email or password.' });
+    }
+
     const accessToken = jwt.sign(
       { sub: user.id, role: user.role },
       jwtSecret,

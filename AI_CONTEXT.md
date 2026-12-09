@@ -1,31 +1,31 @@
 # AI Project Context
 
 ## Project
-Multi-vendor commerce platform.
+Multi-vendor commerce platform in the existing `iamfrs2/One-minute` repository.
 
-## Technology direction
-- Backend: Node.js, TypeScript, Express, REST API
-- Frontend: Angular and TypeScript, with separate applications in one workspace
-- Database: PostgreSQL with Prisma
-- Package manager: pnpm
+## Technology
+- Frontend: Angular + TypeScript (`apps/admin`)
+- Backend: Node.js + Express + TypeScript (`backend`)
+- Database: PostgreSQL + Prisma
+- Workspace: pnpm
 
 ## Roles
-- super_admin
-- shop_owner
-- customer
-- delivery_boy
+- SUPER_ADMIN
+- SHOP_OWNER
+- CUSTOMER
+- DELIVERY_BOY
 
-## Core modules
-Authentication and authorization, shops, shop owners, products, categories, inventory, orders, delivery management, offers and coupons, banners, payments, reporting, and notifications.
+## Current milestone
+Administrator login and a placeholder dashboard shell. Dashboard features will be defined by the product owner later.
 
 ## Engineering rules
-- Read the existing code and documentation before making changes.
-- Use TypeScript by default.
-- Enforce shop-level data isolation on the server; never trust a client-supplied shop ID for authorization.
-- Validate incoming data and use centralized error handling.
+- Read existing code and docs before changing files.
+- Prefer TypeScript.
+- Enforce shop-level data isolation on the server; never trust client-supplied shop IDs for authorization.
+- Validate incoming data and centralize error handling.
 - Keep secrets in environment variables; never commit credentials.
-- Add or update tests for behavior changes.
-- Update relevant documentation when architecture or project decisions change.
+- Add/update tests for behavior changes.
+- Update docs and development status when decisions or features change.
 
-## Current status
-Project foundation is being established. Inspect the repository before implementing modules and keep this file aligned with the actual codebase.
+## Security note
+Current authentication is an initial development implementation. Access tokens are held in Angular memory and expire after 15 minutes. Do not treat it as production-ready. Implement refresh-token rotation, secure session handling, CSRF protection, protected API middleware, and a security review before real users or sensitive data are introduced.

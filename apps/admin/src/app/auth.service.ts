@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../environments/environment';
 
 interface LoginResponse {
   accessToken: string;
@@ -9,7 +10,7 @@ interface LoginResponse {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly apiUrl = 'http://localhost:4000/api/v1';
+  private readonly apiUrl = environment.apiUrl;
   private readonly token = signal<string | null>(null);
   readonly accessToken = this.token.asReadonly();
   readonly user = signal<LoginResponse['user'] | null>(null);

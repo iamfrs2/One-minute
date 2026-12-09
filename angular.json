@@ -15,13 +15,27 @@
             "index": "apps/admin/src/index.html",
             "browser": "apps/admin/src/main.ts",
             "tsConfig": "apps/admin/tsconfig.app.json",
-            "styles": ["apps/admin/src/styles.css"]
+            "styles": [
+              "apps/admin/src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
               "optimization": true,
               "outputHashing": "all",
-              "budgets": [{"type":"initial","maximumWarning":"1mb","maximumError":"2mb"}]
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "apps/admin/src/environments/environment.ts",
+                  "with": "apps/admin/src/environments/environment.prod.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

@@ -1,0 +1,11 @@
+{
+  "name": "one-minute-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev:admin": "pnpm --filter @one-minute/admin start",
+    "dev:api": "pnpm --filter @one-minute/api dev",
+    "build": "pnpm -r build"
+  }
+}
